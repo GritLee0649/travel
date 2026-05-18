@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서울 2박 3일 박물관·인사동·궁투어 일정</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", Arial, sans-serif;
+      background: #f5f1ea;
+      color: #232323;
+      line-height: 1.65;
+    }
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-bottom: 60px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #2f1b12 0%, #7c2d12 52%, #c2410c 100%);
+      color: #fff;
+      padding: 36px 22px 30px;
+      border-radius: 0 0 34px 34px;
+      box-shadow: 0 18px 42px rgba(124, 45, 18, 0.28);
+    }
+    .eyebrow {
+      color: #fed7aa;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .06em;
+    }
+    .hero h1 {
+      margin: 10px 0 10px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.17;
+    }
+    .hero p {
+      margin: 0;
+      color: #fff7ed;
+      font-size: 16px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.24);
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 14px;
+      background: rgba(245, 241, 234, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(214, 204, 194, .9);
+    }
+    .nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: #7c2d12;
+      background: #fffaf5;
+      border: 1px solid #ead7c7;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(124,45,18,.07);
+    }
+    section { padding: 22px 16px 0; }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    h2 {
+      margin: 0;
+      color: #431407;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: #7c6f65;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stat, .card, .day-card, .spot, .mini {
+      background: #fffaf5;
+      border: 1px solid #ead7c7;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(67, 20, 7, .08);
+    }
+    .stat { padding: 16px; }
+    .stat strong {
+      display: block;
+      color: #c2410c;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+    .stat span { color: #7c6f65; font-size: 14px; }
+    .card { padding: 18px; }
+    .card h3, .mini h3, .spot h3 {
+      margin: 0 0 6px;
+      color: #231f20;
+      font-size: 19px;
+    }
+    .card p, .mini p, .spot p { margin: 5px 0; }
+    .muted { color: #7c6f65; }
+    .rank {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #9a3412;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 13px;
+      text-decoration: none;
+      color: #7c2d12;
+      background: #fff;
+      border: 1px solid #dfc4b0;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .btn.primary {
+      color: #fff;
+      background: #9a3412;
+      border-color: #9a3412;
+    }
+    .day-card {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid #ead7c7;
+      margin-bottom: 15px;
+    }
+    .day-head h2 { margin: 0; }
+    .day-tag {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .timeline {
+      display: grid;
+      gap: 13px;
+    }
+    .spot {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      padding: 14px;
+      box-shadow: none;
+      background: #fffdf9;
+    }
+    .time {
+      height: fit-content;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 16px;
+      background: #ffedd5;
+      color: #9a3412;
+      font-weight: 900;
+    }
+    .tip {
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      color: #713f12;
+      font-size: 14px;
+    }
+    .mini { padding: 16px; }
+    .route-box {
+      background: #431407;
+      color: #fff7ed;
+      margin: 22px 16px 0;
+      padding: 18px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(67,20,7,.18);
+    }
+    .route-box strong { color: #fed7aa; }
+    .footer {
+      color: #7c6f65;
+      text-align: center;
+      padding: 28px 16px 0;
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .spot { grid-template-columns: 1fr; }
+      .time { text-align: left; }
+      .section-title { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">SEOUL · LATE JUNE · 2 NIGHTS 3 DAYS</div>
+      <h1>서울 2박 3일<br>박물관·인사동·궁투어 여행</h1>
+      <p>친구 2명과 함께하는 종로·광화문 중심의 짧은 동선 여행. 숙소, 맛집, 관광지를 한 화면에서 확인하세요.</p>
+      <div class="badges">
+        <span class="badge">🏯 궁투어</span>
+        <span class="badge">🖼️ 박물관</span>
+        <span class="badge">🍵 인사동</span>
+        <span class="badge">🚇 동선 최적화</span>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <a href="#summary">요약</a>
+      <a href="#hotels">숙소</a>
+      <a href="#day1">Day 1</a>
+      <a href="#day2">Day 2</a>
+      <a href="#day3">Day 3</a>
+      <a href="#food">맛집</a>
+      <a href="#tips">체크리스트</a>
+    </nav>
+
+    <section id="summary">
+      <div class="section-title">
+        <div>
+          <h2>여행 요약</h2>
+          <div class="sub">핵심 축은 인사동·안국·광화문입니다.</div>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="stat"><strong>2박 3일</strong><span>6월 말 서울 일정</span></div>
+        <div class="stat"><strong>친구 3명</strong><span>본인 포함 3인 여행 기준</span></div>
+        <div class="stat"><strong>숙소축</strong><span>인사동·광화문 권장</span></div>
+        <div class="stat"><strong>핵심코스</strong><span>경복궁·창덕궁·박물관</span></div>
+      </div>
+    </section>
+
+    <section id="hotels">
+      <div class="section-title">
+        <div>
+          <h2>숙소 추천</h2>
+          <div class="sub">궁궐, 인사동, 북촌, 광화문 이동을 줄이려면 이 지역이 가장 편합니다.</div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="rank">1순위 · 동선 최적</span>
+          <h3>Nine Tree by Parnas Seoul Insadong</h3>
+          <p class="muted">인사동 중심에 있어 Day 1 인사동·익선동, Day 3 창덕궁·북촌 이동이 편합니다.</p>
+          <p><b>추천 대상:</b> 관광 동선과 가성비를 모두 잡고 싶은 경우</p>
+          <div class="btns">
+            <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Nine+Tree+by+Parnas+Seoul+Insadong">지도</a>
+            <a class="btn" target="_blank" href="https://www.google.com/search?q=Nine+Tree+by+Parnas+Seoul+Insadong+review">후기</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="rank">편안함 · 광화문 축</span>
+          <h3>Shilla Stay Gwanghwamun</h3>
+          <p class="muted">경복궁, 광화문, 청계천 접근성이 좋고 숙소 컨디션이 안정적인 편입니다.</p>
+          <p><b>추천 대상:</b> 깔끔한 비즈니스호텔 선호</p>
+          <div class="btns">
+            <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Shilla+Stay+Gwanghwamun">지도</a>
+            <a class="btn" target="_blank" href="https://www.google.com/search?q=Shilla+Stay+Gwanghwamun+review">후기</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="rank">3인 여행 · 넓은 객실</span>
+          <h3>Somerset Palace Seoul</h3>
+          <p class="muted">레지던스형 숙소라 친구 3명이 함께 쓰기 좋고 경복궁·광화문 접근성이 좋습니다.</p>
+          <p><b>추천 대상:</b> 방 크기와 편안함 중시</p>
+          <div class="btns">
+            <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Somerset+Palace+Seoul">지도</a>
+            <a class="btn" target="_blank" href="https://www.google.com/search?q=Somerset+Palace+Seoul+review">후기</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="day1">
+      <article class="day-card">
+        <div class="day-head">
+          <h2>Day 1 · 서울 도착 → 인사동 → 익선동</h2>
+          <span class="day-tag">숙소 적응 + 전통거리</span>
+        </div>
+        <div class="timeline">
+          <div class="spot">
+            <div class="time">체크인</div>
+            <div>
+              <h3>인사동 또는 광화문 숙소 체크인</h3>
+              <p class="muted">짐을 먼저 맡기고 인사동·익선동을 가볍게 둘러보는 구성입니다.</p>
+              <div class="tip">첫날은 이동 피로가 있으므로 박물관·궁궐보다는 산책형 코스가 좋습니다.</div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">점심</div>
+            <div>
+              <h3>월하동 · 곰탕/한식</h3>
+              <p class="muted">인사동 근처에서 부담 없이 시작하기 좋은 한식 메뉴입니다.</p>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9B%94%ED%95%98%EB%8F%99+%EC%9D%B8%EC%82%AC%EB%8F%99">지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/search?q=%EC%9B%94%ED%95%98%EB%8F%99+%EC%9D%B8%EC%82%AC%EB%8F%99+%ED%9B%84%EA%B8%B0">후기</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">오후</div>
+            <div>
+              <h3>인사동길 + 쌈지길</h3>
+              <p class="muted">전통 공예품, 찻집, 기념품을 천천히 보는 코스입니다.</p>
+              <div class="tip">6월 말은 더울 수 있으니 실내 매장과 찻집을 중간 쉼터로 활용하세요.</div>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%82%AC%EB%8F%99%EA%B8%B8">인사동 지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%8C%88%EC%A7%80%EA%B8%B8">쌈지길</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">카페</div>
+            <div>
+              <h3>전통찻집 또는 익선동 카페</h3>
+              <p class="muted">인사동 전통찻집이나 익선동 한옥 카페에서 쉬어갑니다.</p>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%82%AC%EB%8F%99+%EC%A0%84%ED%86%B5%EC%B0%BB%EC%A7%91">찻집 검색</a>
+                <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9D%B5%EC%84%A0%EB%8F%99+%ED%95%9C%EC%98%A5%EC%B9%B4%ED%8E%98">익선동 카페</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">저녁</div>
+            <div>
+              <h3>장수하늘소 · 한우/한식</h3>
+              <p class="muted">인사동 안에 있어 숙소 복귀가 쉽고 친구들과 저녁 식사하기 좋습니다.</p>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9E%A5%EC%88%98%ED%95%98%EB%8A%98%EC%86%8C+%EC%9D%B8%EC%82%AC%EB%8F%99">지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/search?q=%EC%9E%A5%EC%88%98%ED%95%98%EB%8A%98%EC%86%8C+%EC%9D%B8%EC%82%AC%EB%8F%99+%ED%9B%84%EA%B8%B0">후기</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="day2">
+      <article class="day-card">
+        <div class="day-head">
+          <h2>Day 2 · 경복궁 → 서촌 점심 → 국립중앙박물관</h2>
+          <span class="day-tag">궁궐 + 박물관 핵심일</span>
+        </div>
+        <div class="timeline">
+          <div class="spot">
+            <div class="time">오전</div>
+            <div>
+              <h3>경복궁</h3>
+              <p class="muted">근정전, 경회루, 수문장 교대식을 중심으로 보는 궁투어 핵심 코스입니다.</p>
+              <div class="tip">궁궐은 그늘이 적습니다. 오전에 먼저 보고, 오후에는 실내 박물관으로 이동하는 편이 좋습니다.</div>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EA%B2%BD%EB%B3%B5%EA%B6%81">지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/search?q=%EA%B2%BD%EB%B3%B5%EA%B6%81+%EC%88%98%EB%AC%B8%EC%9E%A5+%EA%B5%90%EB%8C%80%EC%8B%9D+%EC%8B%9C%EA%B0%84">교대식 확인</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">점심</div>
+            <div>
+              <h3>서촌 · 토속촌 삼계탕 또는 한식</h3>
+              <p class="muted">경복궁 관람 후 서촌 쪽에서 점심을 먹으면 동선이 자연스럽습니다.</p>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%ED%86%A0%EC%86%8D%EC%B4%8C+%EC%82%BC%EA%B3%84%ED%83%95">토속촌 지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%B4%8C+%ED%95%9C%EC%8B%9D%EB%8B%B9">서촌 한식</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">오후</div>
+            <div>
+              <h3>국립중앙박물관</h3>
+              <p class="muted">서울 박물관 중 만족도가 높은 대표 코스입니다. 고대사, 고려청자, 불교미술 위주로 보면 좋습니다.</p>
+              <div class="tip">전체를 다 보려 하지 말고 2~3개 전시실만 정해서 보는 것이 좋습니다.</div>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80">지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/search?q=%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EB%B0%95%EB%AC%BC%EA%B4%80+%EC%A0%84%EC%8B%9C">전시 확인</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">저녁</div>
+            <div>
+              <h3>광화문 복귀 후 가벼운 저녁</h3>
+              <p class="muted">국립중앙박물관에서 숙소 권역으로 돌아온 뒤 무리하지 않는 식사를 추천합니다.</p>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EA%B4%91%ED%99%94%EB%AC%B8+%ED%95%9C%EC%8B%9D%EB%8B%B9">광화문 한식</a>
+                <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%A2%85%EB%A1%9C+%EC%A0%80%EB%85%81%EC%8B%9D%EC%82%AC">종로 저녁</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="day3">
+      <article class="day-card">
+        <div class="day-head">
+          <h2>Day 3 · 창덕궁 → 북촌 → 인사동 점심 → 귀가</h2>
+          <span class="day-tag">서울의 오래된 분위기</span>
+        </div>
+        <div class="timeline">
+          <div class="spot">
+            <div class="time">오전</div>
+            <div>
+              <h3>창덕궁 + 후원</h3>
+              <p class="muted">서울 궁궐 중 분위기가 특히 좋은 코스입니다. 후원은 가능하면 사전예약을 권합니다.</p>
+              <div class="tip">후원은 해설 관람 형태라 예약·시간 확인이 중요합니다.</div>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%B0%BD%EB%8D%95%EA%B6%81">지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/search?q=%EC%B0%BD%EB%8D%95%EA%B6%81+%ED%9B%84%EC%9B%90+%EC%98%88%EC%95%BD">후원 예약 검색</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">이어서</div>
+            <div>
+              <h3>북촌한옥마을 일부 구간</h3>
+              <p class="muted">사진 찍기 좋지만 오르막이 있으므로 전체를 돌기보다 일부 구간만 보는 것을 추천합니다.</p>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EB%B6%81%EC%B4%8C%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84">지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EB%B6%81%EC%B4%8C+%EC%B9%B4%ED%8E%98">북촌 카페</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">점심</div>
+            <div>
+              <h3>인사도담 · 한식</h3>
+              <p class="muted">인사동 권역에서 마지막 식사로 무난한 한식 선택지입니다.</p>
+              <div class="btns">
+                <a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%82%AC%EB%8F%84%EB%8B%B4">지도</a>
+                <a class="btn" target="_blank" href="https://www.google.com/search?q=%EC%9D%B8%EC%82%AC%EB%8F%84%EB%8B%B4+%ED%9B%84%EA%B8%B0">후기</a>
+              </div>
+            </div>
+          </div>
+          <div class="spot">
+            <div class="time">오후</div>
+            <div>
+              <h3>숙소에서 짐 찾기 → 귀가</h3>
+              <p class="muted">마지막 날은 점심 후 이동 여유를 두는 것이 좋습니다.</p>
+              <div class="tip">서울역·용산역 이용 시 숙소에서 택시로 이동하면 짐 부담이 줄어듭니다.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="food">
+      <div class="section-title">
+        <div>
+          <h2>맛집 후보 모음</h2>
+          <div class="sub">현장에서 대기 상황에 따라 대체하기 쉬운 검색 버튼을 붙였습니다.</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="mini"><h3>월하동</h3><p class="muted">인사동 점심. 곰탕·한식 계열로 첫날 무난합니다.</p><div class="btns"><a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9B%94%ED%95%98%EB%8F%99+%EC%9D%B8%EC%82%AC%EB%8F%99">지도</a></div></div>
+        <div class="mini"><h3>장수하늘소</h3><p class="muted">인사동 저녁. 친구들과 식사하기 좋은 고기·한식 선택지입니다.</p><div class="btns"><a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9E%A5%EC%88%98%ED%95%98%EB%8A%98%EC%86%8C+%EC%9D%B8%EC%82%AC%EB%8F%99">지도</a></div></div>
+        <div class="mini"><h3>토속촌 삼계탕</h3><p class="muted">경복궁·서촌 점심. 더운 시기 보양식으로 좋습니다.</p><div class="btns"><a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%ED%86%A0%EC%86%8D%EC%B4%8C+%EC%82%BC%EA%B3%84%ED%83%95">지도</a></div></div>
+        <div class="mini"><h3>인사도담</h3><p class="muted">마지막 날 인사동 점심. 한식 위주로 무난합니다.</p><div class="btns"><a class="btn primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%82%AC%EB%8F%84%EB%8B%B4">지도</a></div></div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="section-title">
+        <div>
+          <h2>체크리스트 & 운영 팁</h2>
+          <div class="sub">6월 말 서울은 더위와 습도 대비가 중요합니다.</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="mini"><h3>✅ 숙소 위치</h3><p class="muted">인사동, 안국, 광화문, 종각 권역이면 전체 동선이 짧아집니다.</p></div>
+        <div class="mini"><h3>✅ 궁궐 관람</h3><p class="muted">오전 관람을 추천합니다. 모자, 양산, 물을 준비하세요.</p></div>
+        <div class="mini"><h3>✅ 박물관 관람</h3><p class="muted">국립중앙박물관은 넓습니다. 관심 전시실 2~3곳만 정해 보는 편이 좋습니다.</p></div>
+        <div class="mini"><h3>✅ 이동 방식</h3><p class="muted">지하철이 편하지만, 짐이 있거나 더우면 택시를 섞는 것이 좋습니다.</p></div>
+        <div class="mini"><h3>✅ 예약 확인</h3><p class="muted">창덕궁 후원, 인기 식당, 숙소 조식 여부는 사전에 확인하세요.</p></div>
+        <div class="mini"><h3>✅ 대체 코스</h3><p class="muted">비가 오면 북촌 대신 서울공예박물관, 대한민국역사박물관을 넣기 좋습니다.</p></div>
+      </div>
+    </section>
+
+    <div class="route-box">
+      <strong>추천 운영 방식:</strong> 숙소를 인사동·광화문 권역에 고정하면 Day 1은 인사동·익선동, Day 2는 경복궁·국립중앙박물관, Day 3은 창덕궁·북촌으로 자연스럽게 연결됩니다. 핵심은 하루에 궁궐을 2개 이상 넣지 않는 것입니다.
+    </div>
+
+    <div class="footer">서울 2박 3일 여행 GUI HTML · 단일 파일 버전</div>
+  </main>
+</body>
+</html>
